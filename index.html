@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>하이바이회</title>
+<meta name="claude:search" content="아이돌이 되어 하이바이회(하바회) 무대 뒤에 서서, 뒷모습으로 지나가는 팬들의 요청에 맞는 팬서비스 버튼을 제한 시간 안에 누르는 반응 속도 게임. 40초짜리 5단계로, 단계가 오를수록 팬서비스 종류가 늘고 빨라진다. 손인사, 볼찌빵, 애교, 뽀뽀 날리기, 총 맞기, 가위바위보 등을 해주고 실패하면 트위터에 아쉬운 후기가 올라오며, 끝나면 S부터 F까지 랭크와 후기 트윗이 뜬다. 핑크빛 픽셀아트 팬사인회장.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#ff5d98;--pink2:#ffd3e4;--deep:#3d1a3f;--ink:#2a1530;--bg:#fff4f8;--good:#13a067;--bad:#e5384d;--gold:#ffc83d}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--deep);color:var(--ink);display:flex;justify-content:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2,.jua{font-family:"Jua","Apple SD Gothic Neo",sans-serif;font-weight:400}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+img{-webkit-user-drag:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;overflow-y:auto}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ===== 시작 / 단계 선택 ===== -->
+<style>
+#start{background:linear-gradient(180deg,rgba(255,93,152,.55),rgba(61,26,63,.88) 70%),url(sp/venue.jpg) 55% 30%/cover;color:#fff;align-items:center;padding:22px 16px 24px;text-align:center;gap:10px}
+#start h1{font-size:48px;line-height:1.05;text-shadow:0 4px 0 #b3175d}
+#start .sub{font-size:15px;opacity:.95;max-width:320px}
+#startIdol{height:min(28vh,220px);filter:drop-shadow(0 10px 14px rgba(40,0,30,.45))}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:14px;width:100%;text-align:left;box-shadow:0 10px 30px rgba(40,0,30,.3)}
+.card label{font-size:14px;color:#8a5a78;display:block;margin-bottom:6px}
+.card input{width:100%;font-size:18px;padding:11px 14px;border:2px solid var(--pink2);border-radius:14px;outline:none;font-family:inherit}
+.card input:focus{border-color:var(--pink)}
+.lvls{display:grid;gap:8px;margin-top:12px}
+.lv{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;background:#fff0f6;border:2px solid #ffd3e4;min-height:60px}
+.lv .no{flex:none;width:40px;height:40px;border-radius:12px;background:var(--pink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+.lv .tx{flex:1}
+.lv .tx b{font-family:"Jua",sans-serif;font-weight:400;font-size:18px;display:block;line-height:1.2}
+.lv .tx span{font-size:13px;color:#8a6a80}
+.lv .rk{flex:none;font-family:"Jua",sans-serif;font-size:22px;color:var(--pink);width:30px;text-align:center}
+.lv.lock{opacity:.5;cursor:not-allowed}
+.lv.lock .no{background:#b8a3b2}
+.lv:not(.lock):active{transform:scale(.98)}
+.lv:focus-visible{outline:3px solid var(--gold)}
+.reset{margin-top:4px;min-height:44px;padding:0 18px;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.4)}
+.reset:focus-visible,.dlg button:focus-visible{outline:3px solid var(--gold)}
+.dlg{position:fixed;inset:0;z-index:50;background:rgba(30,8,30,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.dlgBox{background:#fff;color:var(--ink);border-radius:22px;padding:20px 18px 16px;max-width:320px;width:100%;text-align:center}
+.dlgBox h2{font-size:21px;margin-bottom:8px}
+.dlgBox p{font-size:14px;color:#6b5466;margin-bottom:16px}
+.dlgBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlgBtns button{min-height:48px;border-radius:14px;font-family:"Jua",sans-serif;font-size:17px}
+.dlgBtns .no{background:#fff0f6;color:var(--pink)}
+.dlgBtns .yes{background:var(--bad);color:#fff}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;white-space:nowrap;animation:slide .3s}
+</style>
+<section id="start" class="screen">
+  <button class="mute muteS" id="muteS" aria-label="효과음 켜기/끄기">🔊</button>
+  <h1>하이바이회</h1>
+  <p class="sub">팬들이 줄지어 지나가요. 원하는 팬서비스를 빨리 해주세요!</p>
+  <img id="startIdol" src="sp/p_hifive.webp" alt="백금발 아이돌">
+  <div class="card">
+    <label for="nameIn">내 아이돌 이름</label>
+    <input id="nameIn" maxlength="8" value="하늘" autocomplete="off">
+    <div class="lvls" id="lvList"></div>
+    <p style="font-size:13px;color:#8a6a80;margin-top:10px">단계마다 40초! B랭크 이상이면 다음 단계가 열려요.</p>
+  </div>
+  <button id="albumBtn" class="albumBtn"></button>
+  <button id="resetBtn" class="reset">↺ 진행 초기화</button>
+  <div id="resetDlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+    <div class="dlgBox">
+      <h2 id="dlgT">진행 내용을 초기화할까요?</h2>
+      <p>열린 단계와 단계별 최고 랭크가 모두 지워지고 1단계부터 다시 시작해요. 아이돌 이름은 그대로 남아요.</p>
+      <div class="dlgBtns"><button id="resetNo" class="no">취소</button><button id="resetYes" class="yes">초기화</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 게임 ===== -->
+<style>
+#hud{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 6px;background:var(--deep);color:#fff;font-size:13px;gap:6px}
+#hud .v{font-family:"Jua",sans-serif;font-size:18px;color:var(--gold)}
+#hud .mute,.mute{min-width:36px;min-height:32px;border-radius:10px;background:rgba(255,255,255,.14);font-size:16px;margin-right:4px;line-height:1}
+.muteS{position:absolute;top:12px;right:12px;min-width:44px;min-height:44px}
+.mute:focus-visible{outline:3px solid var(--gold)}
+#hud .pill{display:flex;gap:4px;align-items:baseline;white-space:nowrap}
+#clockBar{height:5px;background:#5c2f5d}
+#clockFill{height:100%;width:100%;background:var(--gold);transition:width .25s linear}
+#stage{position:relative;flex:1;min-height:200px;overflow:hidden;background:#e7b3c4}
+#stage::before{content:"";position:absolute;inset:-20px;background:url(sp/venue.jpg) 50% 0/cover;filter:blur(10px) brightness(.95);opacity:.9}
+#scene{position:absolute;left:0;top:0;width:1344px;height:622px;transform-origin:0 0}
+#scene>*{position:absolute}
+#bg{left:0;top:0;width:1344px;height:622px}
+#banner2{left:432px;top:64px;width:480px;height:54px;background:#fdf1e6;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Jua",sans-serif;font-size:40px;color:#f27ea5;-webkit-text-stroke:2px #fff;paint-order:stroke;white-space:nowrap;overflow:hidden}
+#idol{z-index:2;left:690px;bottom:338px;transform:translateX(-50%);transform-origin:50% 100%}
+#idol.bounce{animation:ib .4s}
+@keyframes ib{40%{transform:translateX(-50%) translateY(-14px)}}
+#idol.wiggle{animation:wig .5s}
+@keyframes wig{20%{transform:translateX(-50%) rotate(-6deg)}40%{transform:translateX(-50%) rotate(6deg)}60%{transform:translateX(-50%) rotate(-5deg)}80%{transform:translateX(-50%) rotate(4deg)}}
+#idol.shot{animation:shot .7s}
+@keyframes shot{20%{transform:translateX(-50%) rotate(-14deg) translateY(10px)}70%{transform:translateX(-50%) rotate(-14deg) translateY(10px)}}
+#idol.sad{filter:saturate(.4) brightness(.92)}
+#table{z-index:3;left:430px;top:264px;width:486px;height:90px}
+.fan{z-index:4;top:282px;transform:translateX(-50%);transition:left .42s ease-in-out,opacity .42s}
+.fan img{height:430px;display:block;transform-origin:50% 100%}
+.fan.walk img{animation:walk .21s infinite alternate}
+@keyframes walk{to{transform:translateY(-8px) rotate(1.5deg)}}
+.fan.jump img{animation:jump .5s}
+@keyframes jump{35%{transform:translateY(-34px)}70%{transform:translateY(0)}85%{transform:translateY(-10px)}}
+.fan.droop img{animation:droop .6s forwards}
+@keyframes droop{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}100%{transform:translateY(14px) rotate(-2deg);filter:brightness(.85)}}
+.fan.leave{opacity:0}
+#guard{z-index:1;left:490px;bottom:338px;transform:translateX(-50%);transform-origin:50% 100%;transition:filter .2s}
+#guard.bounce{animation:gb .35s}
+@keyframes gb{40%{transform:translateX(-50%) translateY(-10px) scale(1.04)}}
+#topBanner{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:#fff6ef;color:#f06d9c;font-family:"Jua",sans-serif;font-size:19px;padding:5px 20px 6px;border-radius:10px;border:2px solid #f6b6cc;box-shadow:0 4px 10px rgba(120,30,70,.18);white-space:nowrap;max-width:70%;overflow:hidden;text-overflow:ellipsis}
+#topBanner::before,#topBanner::after{content:"♥";color:#ffb3cb;font-size:13px;margin:0 6px;vertical-align:2px}
+#gBadge{position:absolute;z-index:7;transform:translate(-50%,-100%);font-family:"Jua",sans-serif;font-size:14px;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap;pointer-events:none;transition:opacity .15s}
+#gBadge.watch{background:#e5384d}
+#gBadge.go{background:#13a067;animation:pulse .4s infinite alternate}
+@keyframes pulse{to{transform:translate(-50%,-100%) scale(1.12)}}
+#reqGoal.watch{background:#e5384d}
+#reqGoal.go{background:#13a067}
+#bubble{position:absolute;left:70%;top:10px;transform:translateX(-50%);width:min(50%,210px);background:#fff;border-radius:16px;padding:9px 10px;box-shadow:0 6px 18px rgba(80,10,50,.28);z-index:8;text-align:center;transition:opacity .15s}
+#bubble::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-9px;transform:translateX(-50%);border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+#bubble.off{opacity:0}
+#reqText{font-family:"Jua",sans-serif;font-size:18px;line-height:1.2}
+#reqHand{font-size:22px;line-height:1.1;margin-top:2px}
+#reqGoal{display:inline-block;font-size:13px;background:var(--deep);color:#fff;border-radius:99px;padding:1px 10px;margin-top:3px}
+#tbar{height:7px;background:#ffe3ee;border-radius:9px;margin-top:7px;overflow:hidden}
+#tfill{height:100%;width:100%;background:var(--pink);border-radius:9px}
+#pop{position:absolute;transform:translate(-50%,-100%) scale(0);z-index:9;background:var(--deep);color:#fff;font-family:"Jua",sans-serif;font-size:17px;padding:5px 13px;border-radius:99px;white-space:nowrap;pointer-events:none}
+#pop.show{animation:pop .7s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-80%) scale(.4);opacity:0}25%{transform:translate(-50%,-100%) scale(1.1);opacity:1}75%{transform:translate(-50%,-110%) scale(1);opacity:1}100%{transform:translate(-50%,-130%);opacity:0}}
+#judge{position:absolute;transform:translate(-50%,-50%);font-family:"Jua",sans-serif;font-size:30px;z-index:9;pointer-events:none;opacity:0;-webkit-text-stroke:5px #fff;paint-order:stroke}
+#judge.show{animation:judge .6s ease-out forwards}
+@keyframes judge{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}30%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-140%)}}
+.pt{position:absolute;z-index:9;font-size:22px;pointer-events:none;color:var(--pink);text-shadow:0 0 4px #fff}
+.pt.up{animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translate(var(--dx),-90px) scale(1.3);opacity:0}}
+.pt.fly{transition:left .55s ease-in,top .55s ease-in,opacity .2s .5s}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:10;font-family:"Jua",sans-serif;font-size:64px;color:#fff;-webkit-text-stroke:8px var(--pink);paint-order:stroke;pointer-events:none;text-align:center;line-height:1.1}
+#stage.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+</style>
+<section id="game" class="screen hide" style="overflow:hidden">
+  <div id="hud">
+    <div class="pill"><button class="mute" id="muteG" aria-label="효과음 켜기/끄기">🔊</button><span class="v" id="hLv">Lv.1</span></div>
+    <div class="pill">⏱ <span class="v" id="hTime">40</span></div>
+    <div class="pill">점수 <span class="v" id="hScore">0</span></div>
+    <div class="pill">콤보 <span class="v" id="hCombo">0</span></div>
+  </div>
+  <div id="clockBar"><div id="clockFill"></div></div>
+  <div id="stage">
+    <div id="scene">
+      <img id="bg" src="sp/venue.jpg" alt="">
+      
+      <img id="guard" src="sp/g_cross.webp" alt="경호원">
+      <img id="idol" src="sp/p_lean.webp" alt="아이돌">
+      <img id="table" src="sp/table.png" alt="">
+    </div>
+    <div id="topBanner"></div>
+    <div id="gBadge" class="hide"></div>
+    <div id="bubble" class="off">
+      <div id="reqText"></div>
+      <div id="reqHand" class="hide"></div>
+      <div id="reqGoal" class="hide"></div>
+      <div id="tbar"><div id="tfill"></div></div>
+    </div>
+    <div id="pop"></div>
+    <div id="judge"></div>
+    <div id="count"></div>
+  </div>
+
+<style>
+#feed{background:#fff;border-top:1px solid #f1d6e2;height:94px;overflow:hidden;position:relative;flex:none}
+#feedHead{position:absolute;top:5px;right:10px;font-size:12px;color:#9a7a8e;z-index:2;background:#fff;padding:0 4px}
+#feedList{padding:4px 10px 0}
+.tw{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid #f6e6ee;animation:slide .35s ease-out}
+@keyframes slide{from{transform:translateY(-14px);opacity:0}}
+.av{flex:none;width:34px;height:34px;border-radius:50%;background-color:#f3e3ea;background-size:240%;background-position:50% 3%;background-repeat:no-repeat;border:1.5px solid #f6cfe0}
+.tw .meta{font-size:13px;color:#8b7486;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw .meta b{color:var(--ink)}
+.tw p{font-size:14px;line-height:1.35}
+.tw.bad p{color:#b5233a}
+.phs{display:grid;gap:4px;margin:7px 0 2px}
+.phs.n2{grid-template-columns:1fr 1fr}
+.phs.n2 .ph{height:150px}
+.phs.n2 .ph img{height:86%}
+.phs.n2 .wm{font-size:9px!important;max-width:92%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tw .ph{position:relative;height:170px;border-radius:14px;overflow:hidden;border:1px solid #f1d6e2;background:url(sp/venue.jpg) 52% 42%/calc(260% * var(--zm,1)) auto;display:flex;justify-content:center;align-items:flex-end}
+.tw .ph img{height:96%;transform:rotate(var(--tilt,0deg)) scale(var(--zm,1));transform-origin:50% 100%;filter:saturate(1.08) contrast(1.03)}
+.tw .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%,rgba(255,180,210,.15))}
+.tw .ph .wm{position:absolute;right:8px;bottom:6px;z-index:1;font-size:11px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.5);font-weight:700}
+#feedList .phs{display:none}
+.tw .acts{font-size:12px;color:#a58ea0;margin-top:2px;display:flex;gap:14px}
+#pad{flex:none;background:var(--deep);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.sv{position:relative;background:#fff;border-radius:13px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 4px 0 #c9a3bb;transition:transform .06s}
+.sv .e{font-size:20px;line-height:1}
+.sv .l{font-family:"Jua",sans-serif;font-size:13px;white-space:nowrap}
+.sv.rps{background:#ffe3ee;box-shadow:0 4px 0 #e58fb3}
+.sv .new{position:absolute;top:-6px;right:-3px;background:var(--gold);color:var(--deep);font-size:10px;font-weight:800;border-radius:6px;padding:0 4px}
+.sv:active,.sv.pressed{transform:translateY(3px);box-shadow:0 1px 0 #c9a3bb}
+.sv:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+  <div id="feed"><div id="feedHead">🐦 실시간 트윗</div><div id="feedList"></div></div>
+  <div id="pad"></div>
+</section>
+
+<!-- ===== 포즈 앨범 ===== -->
+<style>
+.albumBtn{width:100%;min-height:56px;border-radius:18px;background:#fff;color:var(--pink);font-family:"Jua",sans-serif;font-size:20px;box-shadow:0 5px 0 #c2266d;display:flex;align-items:center;justify-content:center;gap:8px}
+.albumBtn.lock{background:rgba(255,255,255,.18);color:#fff;box-shadow:none;border:1px dashed rgba(255,255,255,.6);font-size:16px}
+.albumBtn:focus-visible{outline:3px solid var(--gold)}
+#album{background:linear-gradient(180deg,#ffe3ee,#fff4f8 40%);padding:0 0 24px}
+#albHead{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--deep);color:#fff}
+#albHead h2{font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#albHead span{font-size:13px;opacity:.85}
+.back{min-width:44px;min-height:44px;border-radius:12px;background:rgba(255,255,255,.15);font-size:20px}
+.back:focus-visible,.pc:focus-visible,.vw button:focus-visible{outline:3px solid var(--gold)}
+#albIntro{padding:14px 16px 4px;font-size:14px;color:#8a5a78}
+#albGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 14px}
+.pc{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:url(sp/venue.jpg) 50% 34%/auto 170%;box-shadow:0 4px 10px rgba(120,30,70,.18);border:3px solid #fff;display:flex;align-items:flex-end;justify-content:center;transition:transform .12s}
+.pc:active{transform:scale(.96)}
+.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,246,.25),rgba(255,200,220,.1))}
+.pc img{position:relative;width:94%;height:90%;object-fit:contain;object-position:50% 100%}
+.pc b{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;background:linear-gradient(transparent,rgba(61,26,63,.75));color:#fff;font-family:"Jua",sans-serif;font-weight:400;font-size:13px;text-align:center}
+.pc i{position:absolute;top:5px;left:6px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--pink);border-radius:5px;padding:0 4px;z-index:1}
+.vw{position:fixed;inset:0;z-index:40;background:rgba(30,8,30,.88);display:flex;flex-direction:column}
+.vwTop{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;color:#fff;font-size:14px}
+.vw button{min-width:44px;min-height:44px;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:20px}
+#vwTrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#vwTrack::-webkit-scrollbar{display:none}
+.vs{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 22px 10px;gap:12px}
+.vs .big{width:min(100%,380px);aspect-ratio:3/4;border-radius:20px;border:5px solid #fff;overflow:hidden;background:url(sp/venue.jpg) 50% 34%/auto 170%;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.vs .big img{width:92%;height:90%;object-fit:contain;object-position:50% 100%}
+.vs h3{font-family:"Jua",sans-serif;font-weight:400;color:#fff;font-size:26px}
+.vs p{color:#ffd3e4;font-size:14px;margin-top:-8px}
+.vwNav{display:flex;justify-content:center;gap:16px;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+</style>
+<section id="album" class="screen hide">
+  <div id="albHead"><button class="back" id="albBack" aria-label="뒤로">←</button><h2 id="albTitle">포즈 앨범</h2><span id="albCount"></span></div>
+  <p id="albIntro">하바회 전 단계 클리어 기념 앨범이에요. 사진을 누르면 크게 볼 수 있어요.</p>
+  <div id="albGrid"></div>
+</section>
+<div class="vw hide" id="viewer" role="dialog" aria-modal="true" aria-label="포즈 크게 보기">
+  <div class="vwTop"><span id="vwNo"></span><button id="vwClose" aria-label="닫기">✕</button></div>
+  <div id="vwTrack"></div>
+  <div class="vwNav"><button id="vwPrev" aria-label="이전">←</button><button id="vwNext" aria-label="다음">→</button></div>
+</div>
+
+<!-- ===== 엔딩 ===== -->
+<style>
+#ending{background:radial-gradient(90% 60% at 50% 38%,rgba(255,214,231,.15),rgba(40,10,40,.92) 75%),url(sp/venue.jpg) 50% 30%/cover;color:#fff;align-items:center;justify-content:center;padding:24px 18px;gap:18px;text-align:center}
+#endFace{width:min(66vw,270px);aspect-ratio:1;object-fit:contain;object-position:50% 100%;border-radius:50%;background:radial-gradient(circle,#fff6fa 0 55%,#ffd3e4 70%);border:5px solid #fff;box-shadow:0 0 0 8px rgba(255,93,152,.5),0 20px 50px rgba(0,0,0,.45);padding:14px 14px 0;opacity:0;transform:scale(.85);transition:opacity .8s,transform .8s}
+#endFace.in{opacity:1;transform:none}
+#endFace.wink{animation:winkPop .5s}
+@keyframes winkPop{40%{transform:scale(1.07) rotate(-2deg)}}
+#endSay{background:#fff;color:var(--ink);border-radius:22px;padding:16px 18px;font-family:"Jua",sans-serif;font-size:23px;line-height:1.4;min-height:96px;width:100%;max-width:340px;position:relative;opacity:0;transition:opacity .5s}
+#endSay::before{content:"";position:absolute;left:50%;top:-10px;transform:translateX(-50%);border:11px solid transparent;border-top:0;border-bottom-color:#fff}
+#endSay.in{opacity:1}
+#endSay small{display:block;font-family:inherit;font-size:14px;color:var(--pink);margin-bottom:2px}
+#endSpark{font-family:"Jua",sans-serif;font-size:30px;color:var(--gold);height:36px;opacity:0;transition:opacity .4s}
+#endSpark.in{opacity:1}
+#ending .btn2{width:100%;max-width:340px;opacity:0;transition:opacity .5s;pointer-events:none}
+#ending .btn2.in{opacity:1;pointer-events:auto}
+</style>
+<section id="ending" class="screen hide">
+  <div id="endSpark">찡긋 ✨</div>
+  <img id="endFace" src="sp/p_lean.webp" alt="아이돌">
+  <div id="endSay"><small id="endWho"></small><span id="endTxt"></span></div>
+  <div style="font-size:14px;opacity:.85" id="endClear"></div>
+  <button class="btn2" id="endGo">후기 트윗 보러 가기</button>
+</section>
+
+<!-- ===== 결과 ===== -->
+<style>
+#end{background:var(--bg);padding:18px 16px 24px;gap:12px}
+#rankBox{border-radius:24px;padding:18px 16px;color:#fff;display:flex;gap:14px;align-items:center}
+#rankFace{width:104px;aspect-ratio:1;object-fit:contain;object-position:50% 100%;border-radius:50%;background:#fff6fa;border:3px solid #fff;flex:none;padding:6px 6px 0}
+#rankFace.gray{filter:grayscale(1)}
+#rankBox .lbl{font-size:13px;opacity:.9}
+#rankLetter{font-family:"Jua",sans-serif;font-size:76px;line-height:1;text-shadow:0 5px 0 rgba(0,0,0,.18);animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(2.4);opacity:0}}
+#rankHead{font-family:"Jua",sans-serif;font-size:21px;line-height:1.25}
+#unlock{background:var(--gold);color:var(--deep);border-radius:14px;padding:10px 14px;font-family:"Jua",sans-serif;font-size:17px;text-align:center}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#stats div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;color:#8b7486}
+#stats b{display:block;font-family:"Jua",sans-serif;font-size:21px;color:var(--ink);font-weight:400}
+#endFeed{background:#fff;border-radius:18px;padding:4px 14px}
+#endFeed h2{font-size:18px;padding:10px 0 4px}
+#endFeed .tw{animation:none}
+#tabs{display:flex;gap:6px;padding:4px 0 8px;position:sticky;top:0;background:#fff;z-index:2}
+#tabs button{flex:1;min-height:40px;border-radius:99px;background:#fff0f6;color:#8a5a78;font-family:"Jua",sans-serif;font-size:15px}
+#tabs button.on{background:var(--pink);color:#fff}
+.hotTag{font-size:12px;color:#e0582a;font-weight:700;padding-top:8px}
+.none{padding:16px 0;color:#8b7486;text-align:center}
+.btns{display:grid;gap:10px}
+.btn2{min-height:52px;border-radius:16px;font-family:"Jua",sans-serif;font-size:19px;background:var(--pink);color:#fff;box-shadow:0 5px 0 #c2266d}
+.btn2.alt{background:#fff;color:var(--pink);box-shadow:0 5px 0 #f0bcd2}
+.btn2:active{transform:translateY(3px)}
+</style>
+<section id="end" class="screen hide">
+  <div id="rankBox">
+    <img id="rankFace" src="sp/p_bigheart.webp" alt="">
+    <div>
+      <div class="lbl" id="rankLbl">오늘의 하바회 총평</div>
+      <div id="rankLetter">S</div>
+      <div id="rankHead"></div>
+    </div>
+  </div>
+  <div id="unlock" class="hide"></div>
+  <div id="stats"></div>
+  <div id="endFeed"><h2>🐦 하바회 후기 트윗</h2><div id="tabs"></div><div id="endList"></div></div>
+  <div class="btns">
+    <button class="btn2" id="nextBtn">다음 단계 도전!</button>
+    <button class="btn2 alt" id="againBtn">이 단계 다시 하기</button>
+    <button class="btn2 alt" id="homeBtn">단계 선택</button>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const GAME_SEC=40;
+
+/* ---------- 효과음 (Web Audio 합성, 파일 없음) ---------- */
+const SFX=(()=>{
+  let ac=null,master=null,muted=false;
+  try{muted=localStorage.getItem('hibye2_mute')==='1'}catch(e){}
+  function ctx(){
+    if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);}catch(e){return null}}
+    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    return ac;
+  }
+  function tone(f,d,{type='sine',v=.25,at=0,to=null,att=.005}={}){
+    const a=ctx();if(!a||muted)return;const t=a.currentTime+at;
+    const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+    if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02);
+  }
+  function noise(d,{v=.2,at=0,hp=800}={}){
+    const a=ctx();if(!a||muted)return;const t=a.currentTime+at;
+    const b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),ch=b.getChannelData(0);
+    for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*(1-i/ch.length);
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;
+    src.connect(f);f.connect(g);g.connect(master);src.start(t);
+  }
+  const N=(notes,step,o={})=>notes.forEach((f,i)=>tone(f,o.d||.14,{...o,at:(o.at||0)+i*step}));
+  return {
+    unlock(){ctx();},
+    get muted(){return muted},
+    toggle(){muted=!muted;try{localStorage.setItem('hibye2_mute',muted?'1':'0')}catch(e){}if(!muted){ctx();tone(1320,.08,{v:.18});}return muted;},
+    tap(){tone(1500,.03,{type:'triangle',v:.08});},
+    good(){N([1047,1319],.07,{type:'triangle',v:.2,d:.16});},
+    perfect(){N([1047,1319,1568,2093],.05,{type:'triangle',v:.2,d:.18});tone(3136,.25,{v:.06,at:.2});},
+    miss(){tone(330,.28,{type:'square',v:.09,to:150});},
+    count(){tone(660,.12,{type:'triangle',v:.2});},
+    go(){N([784,1175],.09,{type:'triangle',v:.22,d:.25});},
+    tweet(){tone(1760,.05,{v:.07});tone(2349,.06,{v:.06,at:.05});},
+    watch(){N([392,330],.12,{type:'square',v:.06,d:.12});},
+    radio(){noise(.12,{v:.08,hp:2500});N([1800,1800,2400],.07,{type:'square',v:.05,d:.05,at:.1});},
+    caught(){N([2200,2650,2200,2650],.07,{type:'square',v:.07,d:.07});},
+    sneak(){N([880,1109,1319,1760,2217],.045,{type:'triangle',v:.2,d:.2});noise(.3,{v:.04,hp:6000,at:.15});},
+    kiss(){tone(500,.12,{v:.25,to:1400});},
+    bang(){noise(.18,{v:.22,hp:300});tone(140,.25,{v:.25,to:60});},
+    wiggle(){N([1319,1568,1319,1760],.06,{v:.12,d:.1});},
+    rps(out){if(out==='draw')N([1568,1568],.12,{v:.18,d:.18});else if(out==='fanWin')N([784,1047,1568],.07,{type:'triangle',v:.18});else N([784,659,523],.1,{type:'triangle',v:.16,d:.2});},
+    timeUp(){N([1047,784,523],.14,{type:'triangle',v:.2,d:.3});},
+    rank(r){if('SA'.includes(r))N([523,659,784,1047,1319,1568],.08,{type:'triangle',v:.18,d:.3});else if(r==='B')N([659,784,880],.12,{type:'triangle',v:.16,d:.3});else N([523,494,440,392],.16,{type:'triangle',v:.14,d:.35});},
+    unlockLv(){N([1047,1319,1568,2093],.09,{v:.16,d:.4,at:.5});},
+    sparkle(){for(let i=0;i<7;i++)tone(2000+Math.random()*1800,.18,{v:.05,at:i*.06});},
+    wink(){tone(1568,.1,{v:.2});tone(2349,.35,{v:.15,at:.08});}
+  };
+})();
+
+/* ---------- 팬서비스 ---------- */
+const SV={
+  wave:{label:'손인사',e:'👋',pose:'hifive',pop:'👋 안녕~!',asks:['안녕~!!','여기 봐줘!! 손 흔들어줘','하이~ 나 기억나?','바이바이~ 손 흔들어줘!']},
+  hifive:{label:'하이파이브',e:'🙌',pose:'hifive',pop:'🙌 짝!',asks:['하이파이브!!','손바닥 짝 해줘!','하이파이브 하자!!']},
+  fheart:{label:'하트',e:'💗',pose:'give',pop:'💗 하트 받아~',asks:['하트 줘!!','나한테 하트 하나만ㅠ','하트 주세요💕']},
+  bigheart:{label:'머리하트',e:'🙆',pose:'bigheart',fx:'bigheart',pop:'🙆 크~게 사랑해!!',asks:['머리 위로 큰 하트!!','하트 크게 해줘!!','머리하트 해줘ㅠ']},
+  v:{label:'브이',e:'📸',pose:'scissors',pop:'✌ 브이~!',asks:['브이 해줘!!','사진 찍게 브이!','브이 포즈 플리즈!']},
+  bolzzi:{label:'볼찌빵',e:'☝️',pose:'bolzzi',pop:'☝ 볼찌빵!',asks:['볼찌빵 해줘!!','볼찌빵 한 번만ㅠㅠ','볼찌빵 보러 왔어!']},
+  agung:{label:'아궁빵',e:'🤭',pose:'agung',pop:'🤭 아궁빵!',asks:['아궁빵 해주세요!!','아궁빵 보고싶어ㅠ','아궁빵 플리즈!!']},
+  mochi:{label:'모찌피스',e:'🍡',pose:'mochi',pop:'✌ 모찌피스~',asks:['모찌피스 해줘!!','모찌피스 부탁해ㅠ','모찌피스 찰칵!']},
+  wink:{label:'윙크',e:'😉',pose:'v',pop:'😉 찡긋!',asks:['윙크 한 번만!!','윙크 해줘 제발ㅠ','나한테만 윙크!']},
+  aegyo:{label:'애교',e:'🥺',pose:'aegyo',fx:'wiggle',pop:'🥺 뿌잉뿌잉~',asks:['애교 한 번만 해줘!!','뿌잉뿌잉 해줘ㅠㅠ','애교 보여줘!!']},
+  kiss:{label:'뽀뽀날리기',e:'😘',pose:'kiss',fx:'kiss',pop:'😘 쪽~!',asks:['뽀뽀 날려줘!!','쪽 해줘ㅠㅠ 💋','손키스 날려줘!']},
+  pat:{label:'쓰담쓰담',e:'🫳',pose:'pat',fx:'pat',pop:'🫳 쓰담쓰담~',asks:['쓰담쓰담 해줘ㅠㅠ','나 오늘 시험 봤어.. 쓰담쓰담','머리 쓰담 해주라!']},
+  doll:{label:'인형 안기',e:'🧸',pose:'doll',fx:'doll',pop:'🧸 꼬옥~',asks:['이 인형 안아줘!!','곰돌이 안고 사진 찍게 해줘!','내 인형 꼭 안아주라ㅠ']},
+  bang:{label:'총 맞기',e:'💥',pose:'bang',fx:'shot',pop:'으윽… 💘 심장 명중',asks:['빵야! 🔫','빵야빵야!! 맞아줘!','손가락 총 빵야! 🔫']}
+};
+const RPS={scissors:{label:'가위',e:'✌️'},rock:{label:'바위',e:'✊'},paper:{label:'보',e:'✋'}};
+RPS.scissors.pose='scissors';RPS.rock.pose='rock';RPS.paper.pose='hifive';
+const BEATS={rock:'scissors',scissors:'paper',paper:'rock'};
+/* 팬 입장에서 결과: fanWin 아싸 / fanLose 힝 / draw 통했네 */
+const RPS_REACT={fanWin:['아싸!! 내가 이겼다!','아싸~ 이겼당ㅎㅎ'],fanLose:['힝 ㅜ 졌다…','힝ㅜㅜ 한 판 더 하고 싶다'],draw:['우리 통했네? 🥹','어?! 똑같이 냈어! 우리 통했네?']};
+const RPS_ASK=['가위바위보!','가위바위보 하자!!','안 내면 진 거~ 가위바위보!'];
+const GUARD_ASK=['(속닥) 몰래 {s} 해줘…!','경호원 몰래 {s} 한 번만ㅠ','쉿… {s} 몰래 해주라!'];
+const ORDER=['wave','hifive','fheart','bigheart','v','bolzzi','wink','agung','mochi','aegyo','kiss','doll','pat','bang','scissors','rock','paper'];
+
+/* ---------- 단계 ---------- */
+const LV=[
+  {n:'첫 하바회',d:'기본 4종 · 여유롭게',add:['wave','hifive','fheart','v'],rps:false,guard:0,t0:4.2,t1:3.2},
+  {n:'설레는 두 번째',d:'+ 볼찌빵 · 윙크 · 머리하트 · 가위바위보 · 🕶 경호원 등장',add:['bolzzi','wink','bigheart'],rps:true,guard:.14,t0:3.5,t1:2.6},
+  {n:'애교 대폭발',d:'+ 애교 · 뽀뽀 · 아궁빵 · 모찌피스 · 인형 안기',add:['aegyo','kiss','agung','mochi','doll'],rps:true,guard:.18,t0:2.9,t1:2.1},
+  {n:'심장 명중',d:'+ 쓰담쓰담 · 총 맞기 · 경호원 더 자주',add:['pat','bang'],rps:true,guard:.23,t0:2.4,t1:1.7},
+  {n:'월드투어 하바회',d:'모든 팬서비스 · 초고속 · 철벽 경호',add:[],rps:true,guard:.28,t0:1.9,t1:1.3}
+];
+let acc=[];LV.forEach(l=>{acc=acc.concat(l.add);l.sv=acc.slice();});
+
+/* ---------- 저장 ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('hibye2_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hibye2_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 이름 ---------- */
+let NAME='하늘',NI='하늘이';
+function setName(n){NAME=(n||'').trim()||'하늘';const c=NAME.charCodeAt(NAME.length-1);const bat=c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0;NI=bat?NAME+'이':NAME;}
+const T=(s,x={})=>s.replace(/\{n\}/g,NI).replace(/\{s\}/g,x.s||'').replace(/\{w\}/g,x.w||'');
+
+/* ---------- 팬 ---------- */
+const FANS=Array.from({length:12},(_,i)=>'sp/fan'+String(i+1).padStart(2,'0')+'.webp');
+/* 닉네임: 조합으로 만들고 한 판 안에서는 겹치지 않게 */
+const NA=['최애','본진','덕질','포카','직캠','응원봉','막콘','생카','입덕','현생','티켓팅','앨범깡','팬싸','공방','스밍','총공','굿즈','첫콘','올콘','성덕','무대','음방','떡밥','홈마','짤줍','앨범','슬로건','포토북','콘서트'];
+const NB=['장인','요정','중독자','지킴이','부자','요원','러버','전문가','기록원','수집가','일기','부장','대장','천사','파수꾼','주민','유목민','새내기','고인물','마스터','연구소','저장소','특파원','알바생','회장'];
+const NC=['바라기','앓이','홀릭','수호대','만봐','덕후','짱','생카','최고','사랑단','지킴이','웃음지킴이','만세','에게진심'];
+const ND=['오늘도입덕','탈덕불가','현생포기함','티켓팅패배자','포카교환구함','눈물의응원봉','막콘가는중','덕질은과학','최애만바라봄','통장텅장','성공한덕후','줄서기달인','최애는못참지','입덕부정기','아이돌은숨쉬어도귀여움','오늘의팬싸후기','손편지쓰는중','오늘도본진','포카한장만','앨범50장깡'];
+const DECO=['','','','','♡','💕','🍓','🐰','✨','🌙','🎀','_'];
+const HA=['hibye','choiae','dukjil','stan','love','fan','bias','photocard','fansign','light','moon','star','berry','bunny','ddeok','pink','mint','honey','peach','cotton'];
+function makeNick(){
+  for(let t=0;t<40;t++){
+    const r=Math.random();let n;
+    if(r<.38)n=pick(NA)+pick(NB);
+    else if(r<.62)n=NAME+pick(NC);
+    else if(r<.72)n='우리애기'+NAME;
+    else n=pick(ND);
+    if(USED.nick.has(n))continue;
+    USED.nick.add(n);
+    const d=pick(DECO);return d==='_'?n+'_'+(1+Math.floor(Math.random()*99)):n+d;
+  }
+  return pick(NA)+pick(NB)+(USED.nick.size+1);
+}
+function makeHandle(){
+  for(let t=0;t<40;t++){
+    const a=pick(HA);let b=pick(HA.concat(['','','']));if(b===a)b='';const h='@'+a+(b&&Math.random()<.5?'_':'')+b+(Math.floor(Math.random()*9000)+100);
+    if(!USED.handle.has(h)){USED.handle.add(h);return h;}
+  }
+  return '@fan_'+Date.now()%100000;
+}
+const USED={nick:new Set(),handle:new Set()};
+let lastSprite='';
+function newFan(){
+  let sp;do{sp=pick(FANS)}while(sp===lastSprite);lastSprite=sp;
+  return {sp,nick:makeNick(),handle:makeHandle(),req:makeReq()};
+}
+function makeReq(){
+  const L=LV[G.lv];
+  if(L.rps&&Math.random()<.2)return {rps:true,ans:'rps',text:pick(RPS_ASK),label:'가위바위보'};
+  const k=pick(L.sv);
+  if(G.idx>2&&Math.random()<L.guard)return {guard:true,ans:k,text:pick(GUARD_ASK).replace('{s}',SV[k].label),label:SV[k].label};
+  return {ans:k,text:pick(SV[k].asks),label:SV[k].label};
+}
+
+/* ---------- 트윗 ---------- */
+const BAD_TIMEOUT=['{n} 나 지나갈 때 딴 데 봄ㅠ 상처받음','2시간 줄 섰는데 {s} 안 해줌^^ 하바회 왜 감','눈도 안 마주쳐주고 보냄… 나 투명인간임?','{s} 해달라고 했는데 멍때리던데 {n} 졸려?','하바회 3초컷ㅋㅋ 나만 아무것도 못 받음','{n} 내 차례에 하품함… 나 그렇게 재미없어?','줄 2시간 서고 받은 건 정적뿐','{s} 부탁했는데 {n} 나 못 본 듯… 키 작아서 그런가ㅠ','매니저가 밀어서 그냥 지나감ㅋㅋ 아무것도 못 받음','{n}랑 눈 마주쳤는데 그냥 보냄… 이게 맞아?','{s} 한 번이 그렇게 어렵나… 오늘 좀 서운하네','나 {s} 연습까지 하고 갔는데 {n} 굳어있었음ㅋㅋㅠ'];
+const BAD_WRONG=['아니 {s} 해달랬는데 {w} 해줌ㅋㅋㅋ 내 말 들은 거 맞아?','{s} 부탁했는데 갑자기 {w}… 귀여운데 그게 아니잖아ㅠ','{n} 나한테 {w} 함ㅋㅋㅋ 나 {s}라고 했어…','엥 {w}요…? 저 {s}라고 했는데요…','{w} 받긴 받았는데… 나 {s} 원했다고ㅠㅠ','{n} 오늘 귀 막혔나봐 {s}가 {w}로 들렸대ㅋㅋ','{s} 했더니 {w} 돌아옴 이거 가챠임?','친구는 {s} 받았는데 난 {w}… 뭐가 다른데'];
+const BAD_RPS=['가위바위보 하자니까 {w} 해줌ㅋㅋㅋ 귀엽긴 한데…','{n} 가위바위보 안 받아줌ㅠ 손만 쳐다봄','가위바위보 내밀었는데 {n} 멍… 나 혼자 가위 냄','가위바위보 하재도 대답이 없어… 내 손 민망'];
+const GUARD_GOOD=['경호원 무전하는 틈에 {n}가 몰래 {s} 해줌ㅠㅠㅠㅠ 미쳤다 진짜 미쳤어','아니 경호원 눈 피해서 {s} 해준 거 실화냐… 나만 아는 비밀🤫💕','{n}가 경호원 몰래 {s} 해주고 쉿 했어ㅠㅠ 심장 터져서 병원 가야 됨','007 작전처럼 몰래 {s} 받음… 이게 진짜 하바회지ㅠㅠㅠ','경호원 아저씨 고개 돌린 0.5초 동안 {n}가 {s}… 평생 못 잊어','몰래 해주는 팬서비스는 반칙이야ㅠㅠㅠ 나 오늘 잠 다 잤다','경호원 철벽 뚫고 {s} 받아냄!!!! {n} 사랑해 진짜 사랑해','둘만의 비밀 생김… {n}가 몰래 {s} 해줬다고 아무한테도 말 안 할게 (지금 트위터에 씀)'];
+const GUARD_CAUGHT=['{n}가 {s} 해주려다 경호원한테 막힘ㅋㅋㅋ 아저씨 너무해','경호원 아저씨가 딱 막음… {n} 시무룩해진 거 봤냐ㅠ','{s} 하려던 손 경호원이 잡음ㅋㅋㅋㅋ 아쉽다…','경호원 아저씨 눈 마주침… 무서워서 그냥 지나감ㅠ'];
+const GUARD_TIMEOUT=['경호원 때문에 {s} 못 받음… 아저씨 오늘 왜 이렇게 철벽이에요ㅠ','눈치 보다가 그냥 지나감ㅠ 경호원 미워','몰래 {s} 해달랬는데 {n} 타이밍 놓침ㅠㅠ 아깝다'];
+const BAD_BANG=['빵야 했는데 총 안 맞아줌ㅋㅋㅋ 방탄조끼 입었냐','{n} 내 총알 피함… 심장 명중 실패ㅠ','빵야빵야 했는데 {n} 멀뚱멀뚱… 나만 민망했다'];
+const GOOD=['{n} {s} 실물로 봄… 나 오늘 죽어도 됨','{n}가 나한테 {s} 해줬어ㅠㅠㅠ 평생 우려먹는다','와 {n} 팬서비스 미쳤다 눈 마주치고 {s}까지','방금 {s} 받음 손 떨려서 폰 못 들겠음','{n} 반응속도 뭐야 말하자마자 {s} 해줌ㅠ','{s} 해달라니까 1초 만에 해줌 프로다 프로','{n} {s} 하는 거 직캠 찍었음 무한재생 중','현생 다 버티게 해주는 {n}의 {s}…','{n}가 나 보고 웃으면서 {s} 해줌 이제 여한 없음','하바회 후기) {s} 받음 / 눈 마주침 / 웃어줌','{n} 오늘 팬서비스 폼 미쳤다 {s} 장인','내 앞 팬도 {s} 받고 울던데 나도 받고 울었음ㅋㅋ','{n} {s} 실물이 화면보다 100배 귀여움','{s} 받고 나오는데 다리 풀려서 계단에 앉아있음'];
+const GOOD_SP={
+  bang:['빵야 했더니 {n} 진짜 총 맞은 척 해줌ㅋㅋㅋ 내가 쏜 거임 내가!!','{n} 내 총 맞고 휘청함… 저격 성공🔫💘'],
+  kiss:['{n}가 뽀뽀 날려줌… 받았음 평생 간직함💋','쪽 날려준 거 공기째로 받아옴 아직 손에 있음'],
+  aegyo:['{n} 애교 실물 보면 사람 녹음 진짜로','뿌잉뿌잉 실물 영접… 귀여움 과다로 신고합니다'],
+  bigheart:['{n} 머리하트 해줬어 나 지금 하늘 날아다님','머리하트 크기만큼 사랑받고 옴ㅠ'],
+  wink:['{n} 윙크 맞고 기절함 의식 돌아오는 중','윙크 한 방에 심장 나감 119 불러줘'],
+  fheart:['{n}가 두 손으로 하트 줬어… 이거 나한테 준 거 맞지?','하트 받아왔음 주머니에 넣고 평생 간직함💗'],
+  v:['{n}랑 브이하고 사진 찍음 배경화면 확정','브이 받은 사진 벌써 인화 맡김ㅋㅋ'],
+  wave:['{n}가 손 흔들어줌 나도 미친 듯이 흔듦','안녕~ 해주는 목소리 아직 귀에 맴돔'],
+  hifive:['{n}랑 하이파이브함 이 손 안 씻는다','손바닥 짝! 했는데 손 진짜 따뜻했음'],
+  bolzzi:['볼찌빵 실물 영접… 볼 말랑해 보였음','{n} 볼찌빵 해줌 내 볼도 빨개짐'],
+  agung:['아궁빵 해줌ㅠ 사람이 저렇게 귀여울 수 있나','{n} 아궁빵 보고 줄 다시 섬'],
+  mochi:['모찌피스 받음 오늘 모찌 사먹으러 간다','{n} 모찌피스 볼이 진짜 모찌 같음'],
+  pat:['{n}가 쓰담쓰담 해줌… 시험 망친 거 다 괜찮아짐','쓰담 받은 머리 오늘 안 감는다'],
+  doll:['내가 준 곰돌이 {n}가 꼬옥 안아줌ㅠㅠ 곰돌이 부럽다','인형 안고 웃는 {n} 사진 건짐 이거 액자 각'],
+  fanWin:['{n}랑 가위바위보 이김ㅋㅋㅋ 아싸 평생 자랑할 거임','가위바위보 내가 이겼더니 {n}가 억울한 표정 지음ㅋㅋ 귀여워 죽겠다'],
+  fanLose:['{n}한테 가위바위보 졌다 힝ㅜ 근데 진 것도 행복해','가위바위보 지고 힝 했더니 {n}가 웃어줌… 오히려 좋아'],
+  draw:['{n}랑 가위바위보 비김… 우리 통했나봐🥹','똑같은 거 냈어 {n}랑 나 운명인가 봐ㅠㅠㅠ']
+};
+/* 같은 판에서 같은 문장이 반복되지 않게 섞어서 차례로 꺼냄 */
+const BAGS=new Map();
+function draw(arr){let b=BAGS.get(arr);if(!b||!b.length){b=arr.slice().sort(()=>Math.random()-.5);BAGS.set(arr,b);}return b.pop();}
+function goodText(k,r){
+  if(r.guard)return T(draw(GUARD_GOOD),{s:r.label});
+  if(r.rps)return T(draw(GOOD_SP[r.out]));
+  const sp=GOOD_SP[k];return T(sp&&Math.random()<.5?draw(sp):draw(GOOD),{s:r.label});}
+const END={
+  S:{c:'linear-gradient(135deg,#ffb11f,#ff5d98)',face:'bigheart',head:'오늘 {n}는 우주최고아이돌이었어ㅜㅜㅜ',tw:['{n} 오늘 하바회 레전드 갱신… 팬서비스 하나도 안 놓침','오늘부로 {n} 평생 덕질 확정입니다','{n} 하바회 다녀온 사람 손🙋 다들 살아있냐','팬서비스 장인 {n}… 이게 아이돌이지ㅠㅠ']},
+  A:{c:'linear-gradient(135deg,#ff6fa8,#b33ad6)',face:'aegyo',head:'{n} 오늘 팬서비스 맛집이었다🥹',tw:['{n} 오늘 컨디션 좋아보여서 행복함','거의 다 받았어!! 다음 하바회도 간다','{n} 실물 미쳤음 팬서비스도 미쳤음']},
+  B:{c:'linear-gradient(135deg,#8c7ab8,#5a4a8a)',face:'please',head:'오늘 {n} 컨디션 별론가?ㅜㅠ',tw:['{n} 오늘 좀 피곤해 보이던데… 푹 쉬어ㅠ','나는 받았는데 친구는 못 받았대ㅠ','그래도 웃어줘서 좋았어 다음엔 더 잘해줘!']},
+  C:{c:'linear-gradient(135deg,#7a8aa0,#4b5568)',face:'surprise',gray:1,head:'{n} 오늘 많이 지쳤나봐… 괜찮아 다음에 또 갈게ㅠ',tw:['하바회 후기: 반은 멍때리고 있었음','{n} 스케줄 너무 빡센 거 아냐? 회사 일해라','솔직히 좀 서운했다…']},
+  F:{c:'linear-gradient(135deg,#4a4a52,#1f1f26)',face:'surprise',gray:1,head:'하바회 후기: 벽이랑 인사하고 옴',tw:['{n} 오늘 영혼 두고 왔나봐','2시간 기다려서 받은 거: 없음','탈덕 각 재는 중… 아니야 못해ㅠ','{n} 무슨 일 있는 거면 말해줘…']}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 트윗 하나 = {f,text,bad,photo}. photo가 있으면 팬이 찍은 사진이 붙음 */
+function mkItem(f,text,bad,photo,hot){
+  const boost=photo?2.5:1;
+  return {f,text,bad,photo,hot,rt:Math.floor(Math.random()*(bad?900:400)*boost),lk:Math.floor(Math.random()*(bad?2400:1800)*boost),tilt:(Math.random()*4-2).toFixed(1),zoom:(1+Math.random()*.25).toFixed(2)};
+}
+function twHtml(x){
+  const f=x.f;
+  const ps=x.photo?[].concat(x.photo):[];
+  const ph=ps.length?`<div class="phs n${ps.length}">${ps.map((p,i)=>`<div class="ph" style="--tilt:${i?-x.tilt:x.tilt}deg;--zm:${x.zoom}"><img src="sp/${p}.webp" alt="팬이 찍은 사진"><span class="wm">${esc(f.handle)}</span></div>`).join('')}</div>`:'';
+  return `<div class="tw ${x.bad?'bad':''}"><div class="av" style="background-image:url(${f.sp})"></div><div><div class="meta"><b>${esc(f.nick)}</b> ${esc(f.handle)} · 방금${x.photo?' · 📷':''}</div><p>${esc(x.text)}</p>${ph}<div class="acts"><span>🔁 ${x.rt}</span><span>♡ ${x.lk}</span></div></div></div>`;
+}
+/* 팬이 찍은 사진: 받은 팬서비스 포즈 / 걸렸을 땐 경호원 손바닥 */
+function photoFor(k,r,ok){
+  if(!ok)return r.guard&&k&&Math.random()<.45?'g_stop':null;
+  const chance=r.guard?.5:.3;if(Math.random()>chance)return null;
+  const p='p_'+(SV[k]?SV[k].pose:RPS[k].pose);
+  /* 경호원 몰래 받은 팬은 가끔 팬서비스 짤 + 쉿 짤 두 장 */
+  return r.guard&&Math.random()<.6?[p,'p_shh']:p;
+}
+function tweet(f,text,bad,photo){
+  setTimeout(()=>SFX.tweet(),260);
+  const x=mkItem(f,text,bad,photo);
+  const list=$('#feedList');list.insertAdjacentHTML('afterbegin',twHtml(x));
+  while(list.children.length>3)list.lastElementChild.remove();
+  G.log.push(x);
+}
+
+/* ---------- 무대 배치 ---------- */
+const IDOL_X=690,IDOL_TOP=48,GUARD_X=490,GUARD_TOP=40,FAN_X=905,FAN_TOP=282,QX=[FAN_X,1090,1260,1430],SPAWN_X=1640,EXIT_X=-220;
+let S={s:1,x:0,y:0};
+const stage=$('#stage'),scene=$('#scene');
+function layout(){
+  const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  const s=Math.min(Math.max(W/1344,H/622),W/640);
+  let x=W/2-725*s;x=Math.min(0,Math.max(W-1344*s,x));
+  let y=622*s>=H?Math.min(0,Math.max(H-622*s,H*.5-300*s)):H-622*s;
+  S={s,x,y};scene.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  placeBubble();
+}
+new ResizeObserver(layout).observe(stage);
+const sc=(px,py)=>[S.x+px*S.s,S.y+py*S.s];
+
+/* ---------- 상태 ---------- */
+let G={lv:0,log:[]};
+const K_IDOL=.43,K_GUARD=.36;
+function fitImg(el,k){const go=()=>{if(el.naturalHeight)el.style.height=(el.naturalHeight*k)+'px';};el.onload=go;go();}
+function setPose(p){const el=$('#idol');el.src='sp/p_'+(p||'lean')+'.webp';fitImg(el,K_IDOL);}
+function setGuard(p,badge){const el=$('#guard');el.src='sp/g_'+p+'.webp';fitImg(el,K_GUARD);
+  const b=$('#gBadge');if(!badge){b.classList.add('hide');return;}
+  b.className=badge[0];b.textContent=badge[1];const[x,y]=sc(GUARD_X,GUARD_TOP);b.style.left=Math.max(b.offsetWidth/2+6,x)+'px';b.style.top=Math.max(b.offsetHeight+4,y)+'px';}
+
+function spawn(){
+  const f=newFan();const el=document.createElement('div');el.className='fan walk';
+  el.innerHTML=`<img src="${f.sp}" alt="">`;el.style.left=SPAWN_X+'px';scene.appendChild(el);return {f,el};
+}
+function buildPad(){
+  const L=LV[G.lv],prev=G.lv?LV[G.lv-1].sv:[];
+  const keys=ORDER.filter(k=>RPS[k]?L.rps:L.sv.includes(k));
+  const newRps=L.rps&&!(G.lv&&LV[G.lv-1].rps);
+  $('#pad').innerHTML=keys.map(k=>{const v=SV[k]||RPS[k];const isNew=SV[k]?(G.lv>0&&!prev.includes(k)):newRps;
+    return `<button class="sv ${RPS[k]?'rps':''}" data-k="${k}"><span class="e">${v.e}</span><span class="l">${v.label}</span>${isNew?'<span class="new">NEW</span>':''}</button>`;}).join('');
+  document.querySelectorAll('#pad .sv').forEach(b=>{
+    b.addEventListener('pointerdown',e=>{e.preventDefault();SFX.tap();resolve(b.dataset.k);});
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resolve(b.dataset.k);}});
+  });
+  requestAnimationFrame(layout);
+}
+
+function startGame(lv){
+  setName($('#nameIn').value);store.set('name',NAME);
+  G={lv,guardOk:0,idx:0,score:0,combo:0,maxCombo:0,ok:0,perfect:0,queue:[],front:null,locked:true,running:false,log:[],fans:[],timeLeft:GAME_SEC};
+  BAGS.clear();USED.nick.clear();USED.handle.clear();
+
+  $('#hLv').textContent='Lv.'+(lv+1);$('#topBanner').textContent=NAME+' 하바회';
+  scene.querySelectorAll('.fan').forEach(e=>e.remove());
+  $('#feedList').innerHTML='';$('#bubble').classList.add('off');
+  setPose('lean');setGuard('cross');$('#idol').className='';G.guardOk=0;
+  buildPad();hud();clock();
+  $('#start').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.remove('hide');
+  for(let i=0;i<3;i++)G.queue.push(spawn());
+  requestAnimationFrame(()=>requestAnimationFrame(()=>G.queue.forEach((q,i)=>{q.el.style.left=QX[i+1]+'px';setTimeout(()=>q.el.classList.remove('walk'),450);})));
+  const c=$('#count');const seq=[`${lv+1}단계\n${LV[lv].n}`,'3','2','1','시작!'];let i=0;
+  c.style.whiteSpace='pre-line';c.style.fontSize='44px';c.textContent=seq[0];SFX.unlock();
+  clearInterval(G.cd);G.cd=setInterval(()=>{i++;if(i<seq.length){c.style.fontSize='64px';c.textContent=seq[i];i<seq.length-1?SFX.count():SFX.go();}else{clearInterval(G.cd);c.textContent='';G.running=true;G.start=performance.now();G.clockT=setInterval(clock,200);advance();}},i===0?900:650);
+}
+function hud(){$('#hScore').textContent=G.score;$('#hCombo').textContent=G.combo;}
+function clock(){
+  if(G.running)G.timeLeft=Math.max(0,GAME_SEC-(performance.now()-G.start)/1000);
+  $('#hTime').textContent=Math.ceil(G.timeLeft);
+  $('#clockFill').style.width=(G.timeLeft/GAME_SEC*100)+'%';
+  if(G.running&&G.timeLeft<=0)timeUp();
+}
+function timeUp(){
+  G.running=false;G.locked=true;clearInterval(G.clockT);
+  $('#bubble').classList.add('off');
+  const c=$('#count');c.style.fontSize='44px';c.textContent='하바회\n끝!';SFX.timeUp();
+  setTimeout(()=>{c.textContent='';endGame();},1300);
+}
+
+function advance(){
+  if(!G.running)return;
+  if(G.front){const old=G.front.el;old.classList.add('walk','leave');old.style.left=EXIT_X+'px';setTimeout(()=>old.remove(),460);}
+  $('#bubble').classList.add('off');
+  G.front=G.queue.shift();G.queue.push(spawn());
+  G.front.el.classList.add('walk');
+  requestAnimationFrame(()=>{G.front.el.style.left=QX[0]+'px';G.queue.forEach((q,i)=>{q.el.classList.add('walk');q.el.style.left=QX[i+1]+'px';});});
+  setTimeout(()=>{scene.querySelectorAll('.fan.walk:not(.leave)').forEach(e=>e.classList.remove('walk'));showReq();},440);
+}
+function limitNow(){const L=LV[G.lv];const p=Math.min(1,(performance.now()-G.start)/1000/GAME_SEC);return L.t0+(L.t1-L.t0)*p;}
+function showReq(){
+  if(!G.running)return;
+  const r=G.front.f.req;
+  $('#reqText').textContent=r.text;
+  $('#reqHand').textContent=r.rps?'✊ ✌️ ✋':'';$('#reqHand').classList.toggle('hide',!r.rps);
+  const goal=$('#reqGoal');goal.className=r.guard?'watch':'hide';goal.textContent='👀 경호원이 보고 있어!';
+  $('#tbar').classList.remove('hide');
+  $('#bubble').classList.remove('off');placeBubble();
+  G.phase=null;
+  if(r.guard){
+    /* 경호원 감시 중 → 무전하는 짧은 틈에만 성공 */
+    G.phase='watch';G.watchMs=500+Math.random()*900;
+    G.limit=Math.max(.5,1.05-G.lv*.12);
+    setPose('shh');setGuard('cross',['watch','👀 감시 중']);SFX.watch();anim($('#guard'),'bounce');
+  }else G.limit=limitNow();
+  G.t0=performance.now();G.locked=false;tick();
+}
+function placeBubble(){
+  const b=$('#bubble');if(b.classList.contains('off'))return;
+  const W=stage.clientWidth,bw=b.offsetWidth,bh=b.offsetHeight;
+  const [fx,fy]=sc(FAN_X,FAN_TOP+20);
+  const left=Math.min(W-bw/2-6,Math.max(bw/2+6,fx));
+  b.style.left=left+'px';b.style.top=Math.max(6,fy-bh*.3)+'px';
+  b.style.setProperty('--tx',Math.max(-bw/2+18,Math.min(bw/2-18,fx-left))+'px');
+}
+function tick(){
+  if(G.locked||!G.running)return;
+  const fill=$('#tfill');
+  if(G.phase==='watch'){
+    fill.style.width='100%';fill.style.background='#c9b3c0';
+    if(performance.now()-G.t0>=G.watchMs){G.phase='go';G.t0=performance.now();
+      setGuard('radio',['go','📻 무전 중! 지금이야']);setPose('lean');SFX.radio();
+      const goal=$('#reqGoal');goal.className='go';goal.textContent='🤫 지금이야!! 빨리!';}
+    requestAnimationFrame(tick);return;
+  }
+  const p=(performance.now()-G.t0)/1000/G.limit;
+  fill.style.width=Math.max(0,100-p*100)+'%';
+  fill.style.background=G.phase==='go'?'#13a067':p>.7?'var(--bad)':'var(--pink)';
+  if(p>=1){resolve(null);return;}
+  requestAnimationFrame(tick);
+}
+
+/* ---------- 연출 ---------- */
+function anim(el,cls){el.classList.remove('bounce','wiggle','shot','jump','droop');void el.offsetWidth;el.classList.add(cls);}
+function popAt(text,x,y){const p=$('#pop');const[px,py]=sc(x,y);p.style.left=px+'px';p.style.top=py+'px';p.textContent=text;p.classList.remove('show');void p.offsetWidth;p.classList.add('show');}
+function judge(txt,color){const j=$('#judge');const[x,y]=sc(FAN_X,FAN_TOP+200);j.style.left=x+'px';j.style.top=y+'px';j.textContent=txt;j.style.color=color;j.classList.remove('show');void j.offsetWidth;j.classList.add('show');}
+function burst(ch,x,y,n){const[px,py]=sc(x,y);for(let i=0;i<n;i++){const h=document.createElement('div');h.className='pt up';h.textContent=ch;h.style.left=(px+(Math.random()*50-25))+'px';h.style.top=(py+(Math.random()*20-10))+'px';h.style.setProperty('--dx',(Math.random()*60-30)+'px');stage.appendChild(h);setTimeout(()=>h.remove(),1000);}}
+function fly(ch,n){const[ax,ay]=sc(IDOL_X,IDOL_TOP+70),[bx,by]=sc(FAN_X,FAN_TOP+30);
+  for(let i=0;i<n;i++){const h=document.createElement('div');h.className='pt fly';h.textContent=ch;h.style.left=ax+'px';h.style.top=ay+'px';stage.appendChild(h);
+    setTimeout(()=>{h.style.left=(bx+Math.random()*40-20)+'px';h.style.top=(by+Math.random()*20-10)+'px';h.style.opacity='0';},30+i*90);setTimeout(()=>h.remove(),900+i*90);}}
+
+function idolDo(k,ok){
+  const idol=$('#idol');const s=SV[k];
+  setPose(ok?(s?s.pose:RPS[k].pose):'surprise');
+  idol.classList.toggle('sad',false);
+  const fx=s&&s.fx;
+  anim(idol,fx==='wiggle'?'wiggle':fx==='shot'?'shot':'bounce');
+  popAt(!ok?(k?'앗… 아닌가?':'…앗?'):(s?s.pop:RPS[k].e+' '+RPS[k].label+'!'),IDOL_X,IDOL_TOP-4);
+  if(ok){if(fx==='kiss')SFX.kiss();else if(fx==='shot')SFX.bang();else if(fx==='wiggle')SFX.wiggle();
+    if(fx==='kiss')fly('💋',4);else if(fx==='doll')burst('🧸',IDOL_X,IDOL_TOP+90,2);else if(fx==='bigheart'||k==='fheart')fly('♥',5);else if(fx==='shot')burst('💘',IDOL_X,IDOL_TOP+80,3);else if(fx==='pat')burst('✨',FAN_X,FAN_TOP,4);}
+  clearTimeout(G.faceT);G.faceT=setTimeout(()=>{setPose('lean');},750);
+}
+
+function resolve(k){
+  if(G.locked||!G.running)return;
+  G.locked=true;
+  const f=G.front.f,r=f.req,el=G.front.el;
+  const caught=r.guard&&G.phase==='watch'&&k;
+  const ratio=G.phase==='watch'?1:(performance.now()-G.t0)/1000/G.limit;
+  G.idx++;let wait=400;
+  const correct=!caught&&k&&(r.rps?!!RPS[k]:k===r.ans);
+  if(r.guard)setTimeout(()=>setGuard('cross'),caught?900:600);
+  if(correct){
+    const perfect=ratio<.42;
+    G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.ok++;if(perfect)G.perfect++;
+    G.score+=100+Math.round((1-ratio)*100)+Math.min(G.combo,20)*10+(perfect?50:0)+G.lv*20+(r.guard?250:0);
+    idolDo(k,true);anim(el,'jump');burst('♥',FAN_X,FAN_TOP+170,r.guard?12:6);
+    if(r.guard){G.guardOk++;SFX.sneak();judge('몰래 성공!','#ff5d98');popAt('🤫 몰래 '+r.label+'!',IDOL_X,IDOL_TOP-4);}
+    else{judge(perfect?'PERFECT!':'GOOD!',perfect?'#ff5d98':'#13a067');perfect?SFX.perfect():SFX.good();}
+    if(r.rps){
+      const fh=pick(Object.keys(RPS));
+      r.out=fh===k?'draw':BEATS[k]===fh?'fanLose':'fanWin';setTimeout(()=>SFX.rps(r.out),220);
+      $('#reqText').textContent=pick(RPS_REACT[r.out]);$('#reqHand').textContent='팬: '+RPS[fh].e+'  나: '+RPS[k].e;
+      $('#tbar').classList.add('hide');placeBubble();wait=850;
+    }
+    G.fans.push({f,ok:true,k,r});
+    if(r.guard||(r.rps&&Math.random()<.5)||(perfect&&Math.random()<.28)||G.combo%6===0){f.tw=true;tweet(f,goodText(k,r),false,photoFor(k,r,true));}
+  }else{
+    G.combo=0;anim(el,'droop');burst('💔',FAN_X,FAN_TOP+170,2);
+    judge('MISS','#e5384d');if(!caught)SFX.miss();
+    anim(stage,'shake');
+    try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}
+    idolDo(k,false);
+    let text;
+    if(caught){judge('걸렸다!','#e5384d');SFX.caught();setGuard('stop',['watch','✋ 접근 금지!']);text=T(draw(GUARD_CAUGHT),{s:r.label});wait=650;}
+    else if(r.guard&&!k)text=T(draw(GUARD_TIMEOUT),{s:r.label});
+    else if(!k)text=T(r.ans==='bang'?draw(BAD_BANG):draw(BAD_TIMEOUT),{s:r.label});
+    else{
+      const wl=SV[k]?SV[k].label:RPS[k].label;
+      if(r.rps)text=T(draw(BAD_RPS),{w:wl});
+      else if(r.ans==='bang')text=T(draw(BAD_BANG));
+      else text=T(draw(BAD_WRONG),{s:r.label,w:wl});
+    }
+    G.fans.push({f,ok:false,k,r});f.tw=true;
+    tweet(f,text,true,caught?photoFor(k,r,false):null);
+  }
+  G.phase=null;hud();
+  setTimeout(advance,wait);
+}
+
+/* ---------- 결과 ---------- */
+const RANKS=['S','A','B','C','F'];
+function endGame(){
+  const met=G.idx,acc=met?G.ok/met:0;
+  let rank=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':acc>=.5?'C':'F';
+  if(met<8&&'SAB'.includes(rank))rank='C';
+  const R=END[rank];
+  $('#rankLbl').textContent=`${G.lv+1}단계 「${LV[G.lv].n}」 총평`;
+  $('#rankLetter').textContent=rank;
+  $('#rankLetter').style.animation='none';void $('#rankLetter').offsetWidth;$('#rankLetter').style.animation='';
+  $('#rankBox').style.background=R.c;SFX.rank(rank);
+  $('#rankFace').src='sp/p_'+R.face+'.webp';$('#rankFace').classList.toggle('gray',!!R.gray);
+  $('#rankHead').textContent=T(R.head);
+  const best=store.get('best',{}),prevRank=best[G.lv];
+  if(!prevRank||RANKS.indexOf(rank)<RANKS.indexOf(prevRank)){best[G.lv]=rank;store.set('best',best);}
+  let unlocked=store.get('unlocked',0);const pass='SAB'.includes(rank);
+  const un=$('#unlock');un.classList.add('hide');
+  if(pass&&G.lv+1<LV.length&&unlocked<G.lv+1){unlocked=G.lv+1;store.set('unlocked',unlocked);SFX.unlockLv();un.textContent=`🔓 ${G.lv+2}단계 「${LV[G.lv+1].n}」 오픈!`;un.classList.remove('hide');}
+  else if(!pass&&G.lv+1<LV.length&&unlocked<G.lv+1){un.textContent='B랭크 이상이면 다음 단계가 열려요!';un.classList.remove('hide');}
+  $('#nextBtn').classList.toggle('hide',!(G.lv+1<LV.length&&unlocked>=G.lv+1));
+  const stats=[['성공',`${G.ok}/${met}`],['몰래 성공',G.guardOk],['최대콤보',G.maxCombo],['점수',G.score]];
+  $('#stats').innerHTML=stats.map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+  /* 인기 트윗(총평) + 오늘 만난 팬 전원의 후기 */
+  const hot=R.tw.slice().sort(()=>Math.random()-.5).slice(0,2).map((t,i)=>mkItem(newFanLite(),T(t),rank==='C'||rank==='F','SA'.includes(rank)&&i===0?'p_'+pick(['bigheart','v','give','hifive']):null,1));
+  G.fans.forEach(x=>{if(!x.f.tw){x.f.tw=true;G.log.push(mkItem(x.f,goodText(x.k,x.r),false,photoFor(x.k,x.r,true)));}});
+  END_ITEMS=hot.concat(G.log.slice().reverse());
+  const nb=G.log.filter(x=>x.bad).length,ng=G.log.length-nb;
+  $('#tabs').innerHTML=[['all',`전체 ${G.log.length+hot.length}`],['good',`칭찬 ${ng}`],['bad',`아쉬움 ${nb}`]].map(([k,l])=>`<button data-f="${k}" class="${k==='all'?'on':''}">${l}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));renderEnd(b.dataset.f);}));
+  renderEnd('all');
+  scene.querySelectorAll('.fan').forEach(e=>e.remove());
+  $('#game').classList.add('hide');$('#end').scrollTop=0;
+  if(G.lv===LV.length-1&&pass)playEnding(rank);else $('#end').classList.remove('hide');
+}
+/* 마지막 단계 클리어 엔딩 */
+/* 마지막 단계 엔딩: 랭크별로 아이돌 반응이 다름 */
+const ENDINGS={
+  S:{line:'오늘도 와줬네?\n매일 너를 기다리고 있어.',tail:' 😉',pose:'v',spark:'찡긋 ✨',fx:'wink',parts:['♥','✨'],clear:'🏆 하바회 전 단계 S랭크 클리어!'},
+  A:{line:'(미소)',tail:'',pose:'bolzzi',spark:'☺',fx:'smile',parts:['✨'],clear:'🏆 하바회 전 단계 클리어!'},
+  B:{line:'(시무룩)',tail:'',pose:'please',spark:'',fx:'sad',parts:[],gray:1,clear:'🏆 하바회 전 단계 클리어!'}
+};
+function playEnding(rank){
+  const E=ENDINGS[rank];
+  const firstClear=!store.get('cleared',false);store.set('cleared',true);
+  const scr=$('#ending'),face=$('#endFace'),say=$('#endSay'),txt=$('#endTxt'),go=$('#endGo'),sp=$('#endSpark');
+  [face,say,go,sp].forEach(e=>e.classList.remove('in','wink'));
+  face.style.filter='';face.src='sp/p_lean.webp';txt.textContent='';$('#endWho').textContent=NAME;
+  sp.textContent=E.spark;$('#endClear').textContent=E.clear+(firstClear?'  📸 포즈 앨범이 열렸어요!':'');
+  scr.classList.remove('hide');
+  const line=E.line;
+  clearTimeout(G.endT);clearInterval(G.typeT);
+  G.endT=setTimeout(()=>{face.classList.add('in');
+    setTimeout(()=>{say.classList.add('in');let i=0;txt.style.whiteSpace='pre-line';
+      G.typeT=setInterval(()=>{txt.textContent=line.slice(0,++i);if(i>=line.length){clearInterval(G.typeT);
+        setTimeout(()=>{
+          if(E.fx==='wink'){SFX.wink();SFX.sparkle();}else if(E.fx==='heart'){SFX.perfect();}else if(E.fx==='smile'){SFX.good();}else{SFX.rank('F');}
+          face.src='sp/p_'+E.pose+'.webp';face.classList.add('wink');if(E.gray)face.style.filter='saturate(.35) brightness(.92)';
+          sp.classList.add('in');txt.textContent=line+E.tail;
+          for(let k=0;k<(E.parts.length?10:0);k++){const h=document.createElement('div');h.className='pt up';h.textContent=E.parts[k%E.parts.length];h.style.position='fixed';h.style.left=(30+Math.random()*40)+'%';h.style.top=(30+Math.random()*20)+'%';h.style.fontSize='26px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');scr.appendChild(h);setTimeout(()=>h.remove(),1000);}
+          setTimeout(()=>go.classList.add('in'),900);},500);}},line.length<6?160:85);
+    },900);},300);
+}
+$('#endGo').addEventListener('click',()=>{$('#ending').classList.add('hide');$('#end').classList.remove('hide');});
+let END_ITEMS=[];
+function renderEnd(f){
+  const list=END_ITEMS.filter(x=>f==='all'||(f==='bad'?x.bad&&!x.hot:!x.bad&&!x.hot));
+  $('#endList').innerHTML=list.length?list.map(x=>(x.hot?'<div class="hotTag">🔥 인기 트윗</div>':'')+twHtml(x)).join(''):'<p class="none">아직 없어요!</p>';
+}
+function newFanLite(){return {sp:pick(FANS),nick:makeNick(),handle:makeHandle()};}
+
+/* ---------- 단계 선택 ---------- */
+function showStart(){
+  clearInterval(G.clockT);clearInterval(G.cd);G.running=false;
+  const unlocked=store.get('unlocked',0),best=store.get('best',{});
+  $('#lvList').innerHTML=LV.map((l,i)=>`<button class="lv ${i>unlocked?'lock':''}" data-lv="${i}"><span class="no">${i>unlocked?'🔒':i+1}</span><span class="tx"><b>${l.n}</b><span>${l.d}</span></span><span class="rk">${best[i]||''}</span></button>`).join('');
+  document.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.lv;if(i<=store.get('unlocked',0))startGame(i);}));
+  const ab=$('#albumBtn'),cl=store.get('cleared',false);
+  ab.classList.toggle('lock',!cl);ab.textContent=cl?'📸 포즈 앨범 보기':'🔒 포즈 앨범 · 하바회 전 단계 클리어 시 열려요';
+  $('#album').classList.add('hide');$('#end').classList.add('hide');$('#game').classList.add('hide');$('#start').classList.remove('hide');
+}
+/* ---------- 포즈 앨범 ---------- */
+const ALBUM=[['hifive','하이파이브','안녕~ 손 흔들기'],['v','브이','윙크 브이 찡긋'],['scissors','가위','활짝 웃는 브이'],['rock','바위','주먹 쿵!'],['bigheart','머리하트','크~게 사랑해'],['give','하트 드리기','두 손으로 하트'],
+ ['bolzzi','볼찌빵','볼 콕'],['agung','아궁빵','손등 받치고 미소'],['mochi','모찌피스','볼 옆 피스'],['kiss','손뽀뽀','쪽~ 날려주기'],['aegyo','애교','뿌잉뿌잉'],['pat','쓰담쓰담','머리 쓰담'],
+ ['bang','총맞는척','심장 명중'],['doll','인형안기','곰돌이 꼬옥'],['please','부탁해요','한 번만요~'],['lean','기대기','테이블에 턱 괴기'],['shh','쉿','경호원한텐 비밀'],['surprise','놀람','앗!']];
+function openAlbum(){
+  if(!store.get('cleared',false))return;
+  setName($('#nameIn').value);
+  $('#albTitle').textContent=NAME+' 포즈 앨범';$('#albCount').textContent=ALBUM.length+'장';
+  $('#albGrid').innerHTML=ALBUM.map(([p,n],i)=>`<button class="pc" data-i="${i}" aria-label="${n} 크게 보기"><i>No.${String(i+1).padStart(2,'0')}</i><img src="sp/p_${p}.webp" alt="" loading="lazy"><b>${n}</b></button>`).join('');
+  document.querySelectorAll('.pc').forEach(b=>b.addEventListener('click',()=>openViewer(+b.dataset.i)));
+  $('#start').classList.add('hide');$('#album').classList.remove('hide');$('#album').scrollTop=0;
+}
+function openViewer(i){
+  const tr=$('#vwTrack');
+  if(!tr.children.length)tr.innerHTML=ALBUM.map(([p,n,d],k)=>`<div class="vs" data-i="${k}"><div class="big"><img src="sp/p_${p}.webp" alt="${n} 포즈"></div><h3>${n}</h3><p>${d}</p></div>`).join('');
+  $('#viewer').classList.remove('hide');
+  requestAnimationFrame(()=>{tr.scrollTo({left:tr.clientWidth*i,behavior:'instant'});vwNo();});
+  $('#vwClose').focus();
+}
+function vwIdx(){const tr=$('#vwTrack');return Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));}
+function vwNo(){$('#vwNo').textContent=`No.${String(vwIdx()+1).padStart(2,'0')} / ${ALBUM.length}`;}
+function vwGo(d){const tr=$('#vwTrack');const i=Math.max(0,Math.min(ALBUM.length-1,vwIdx()+d));tr.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+$('#vwTrack').addEventListener('scroll',()=>{clearTimeout(G.vwT);G.vwT=setTimeout(vwNo,60);});
+$('#vwPrev').addEventListener('click',()=>vwGo(-1));$('#vwNext').addEventListener('click',()=>vwGo(1));
+$('#vwClose').addEventListener('click',()=>$('#viewer').classList.add('hide'));
+document.addEventListener('keydown',e=>{if($('#viewer').classList.contains('hide'))return;if(e.key==='ArrowLeft')vwGo(-1);else if(e.key==='ArrowRight')vwGo(1);else if(e.key==='Escape')$('#viewer').classList.add('hide');});
+$('#albumBtn').addEventListener('click',openAlbum);
+$('#albBack').addEventListener('click',showStart);
+const KEYS='1234qwerasdfzxcv';
+document.addEventListener('keydown',e=>{
+  if($('#game').classList.contains('hide'))return;
+  const i=KEYS.indexOf(e.key.toLowerCase());const b=document.querySelectorAll('#pad .sv')[i];
+  if(i>=0&&b){b.classList.add('pressed');setTimeout(()=>b.classList.remove('pressed'),90);resolve(b.dataset.k);}
+});
+$('#againBtn').addEventListener('click',()=>startGame(G.lv));
+$('#nextBtn').addEventListener('click',()=>startGame(G.lv+1));
+$('#homeBtn').addEventListener('click',showStart);
+function syncMute(){const t=SFX.muted?'🔇':'🔊';$('#muteG').textContent=t;$('#muteS').textContent=t;}
+['#muteG','#muteS'].forEach(id=>$(id).addEventListener('click',e=>{e.stopPropagation();SFX.toggle();syncMute();}));
+syncMute();
+/* 진행 초기화 */
+$('#resetBtn').addEventListener('click',()=>{$('#resetDlg').classList.remove('hide');$('#resetNo').focus();});
+$('#resetNo').addEventListener('click',()=>$('#resetDlg').classList.add('hide'));
+$('#resetDlg').addEventListener('click',e=>{if(e.target.id==='resetDlg')$('#resetDlg').classList.add('hide');});
+$('#resetYes').addEventListener('click',()=>{
+  ['unlocked','best','cleared'].forEach(k=>{try{localStorage.removeItem('hibye2_'+k)}catch(e){}});
+  $('#resetDlg').classList.add('hide');showStart();
+  const t=document.createElement('div');t.className='toast';t.textContent='초기화 완료! 1단계부터 다시 시작해요';document.body.appendChild(t);setTimeout(()=>t.remove(),1800);
+});
+$('#nameIn').value=store.get('name','하늘');
+['p_lean','p_shh','p_surprise','p_hifive','p_give','p_bigheart','p_scissors','p_bolzzi','p_agung','p_mochi','p_v','p_aegyo','p_kiss','p_doll','p_pat','p_bang','p_rock','p_please','g_cross','g_radio','g_stop'].forEach(n=>{const i=new Image();i.src='sp/'+n+'.webp';});
+FANS.forEach(s=>{const i=new Image();i.src=s;});
+showStart();
+}
+</script>
+</body>
+</html>
