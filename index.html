@@ -26,7 +26,7 @@ img{-webkit-user-drag:none;user-select:none}
 
 <!-- ===== 시작 / 단계 선택 ===== -->
 <style>
-#start{background:linear-gradient(180deg,rgba(255,93,152,.55),rgba(61,26,63,.88) 70%),url(sp/venue.jpg) 55% 30%/cover;color:#fff;align-items:center;padding:22px 16px 24px;text-align:center;gap:10px}
+#start{background:linear-gradient(180deg,rgba(255,93,152,.55),rgba(61,26,63,.88) 70%),url(venue.jpg) 55% 30%/cover;color:#fff;align-items:center;padding:22px 16px 24px;text-align:center;gap:10px}
 #start h1{font-size:48px;line-height:1.05;text-shadow:0 4px 0 #b3175d}
 #start .sub{font-size:15px;opacity:.95;max-width:320px}
 #startIdol{height:min(28vh,220px);filter:drop-shadow(0 10px 14px rgba(40,0,30,.45))}
@@ -61,7 +61,7 @@ img{-webkit-user-drag:none;user-select:none}
   <button class="mute muteS" id="muteS" aria-label="효과음 켜기/끄기">🔊</button>
   <h1>하이바이회</h1>
   <p class="sub">팬들이 줄지어 지나가요. 원하는 팬서비스를 빨리 해주세요!</p>
-  <img id="startIdol" src="sp/p_hifive.webp" alt="백금발 아이돌">
+  <img id="startIdol" src="p_hifive.webp" alt="백금발 아이돌">
   <div class="card">
     <label for="nameIn">내 아이돌 이름</label>
     <input id="nameIn" maxlength="8" value="하늘" autocomplete="off">
@@ -90,7 +90,7 @@ img{-webkit-user-drag:none;user-select:none}
 #clockBar{height:5px;background:#5c2f5d}
 #clockFill{height:100%;width:100%;background:var(--gold);transition:width .25s linear}
 #stage{position:relative;flex:1;min-height:200px;overflow:hidden;background:#e7b3c4}
-#stage::before{content:"";position:absolute;inset:-20px;background:url(sp/venue.jpg) 50% 0/cover;filter:blur(10px) brightness(.95);opacity:.9}
+#stage::before{content:"";position:absolute;inset:-20px;background:url(venue.jpg) 50% 0/cover;filter:blur(10px) brightness(.95);opacity:.9}
 #scene{position:absolute;left:0;top:0;width:1344px;height:622px;transform-origin:0 0}
 #scene>*{position:absolute}
 #bg{left:0;top:0;width:1344px;height:622px}
@@ -156,11 +156,11 @@ img{-webkit-user-drag:none;user-select:none}
   <div id="clockBar"><div id="clockFill"></div></div>
   <div id="stage">
     <div id="scene">
-      <img id="bg" src="sp/venue.jpg" alt="">
+      <img id="bg" src="venue.jpg" alt="">
       
-      <img id="guard" src="sp/g_cross.webp" alt="경호원">
-      <img id="idol" src="sp/p_lean.webp" alt="아이돌">
-      <img id="table" src="sp/table.png" alt="">
+      <img id="guard" src="g_cross.webp" alt="경호원">
+      <img id="idol" src="p_lean.webp" alt="아이돌">
+      <img id="table" src="table.png" alt="">
     </div>
     <div id="topBanner"></div>
     <div id="gBadge" class="hide"></div>
@@ -191,7 +191,7 @@ img{-webkit-user-drag:none;user-select:none}
 .phs.n2 .ph{height:150px}
 .phs.n2 .ph img{height:86%}
 .phs.n2 .wm{font-size:9px!important;max-width:92%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.tw .ph{position:relative;height:170px;border-radius:14px;overflow:hidden;border:1px solid #f1d6e2;background:url(sp/venue.jpg) 52% 42%/calc(260% * var(--zm,1)) auto;display:flex;justify-content:center;align-items:flex-end}
+.tw .ph{position:relative;height:170px;border-radius:14px;overflow:hidden;border:1px solid #f1d6e2;background:url(venue.jpg) 52% 42%/calc(260% * var(--zm,1)) auto;display:flex;justify-content:center;align-items:flex-end}
 .tw .ph img{height:96%;transform:rotate(var(--tilt,0deg)) scale(var(--zm,1));transform-origin:50% 100%;filter:saturate(1.08) contrast(1.03)}
 .tw .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 30%,rgba(255,180,210,.15))}
 .tw .ph .wm{position:absolute;right:8px;bottom:6px;z-index:1;font-size:11px;color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.5);font-weight:700}
@@ -223,7 +223,7 @@ img{-webkit-user-drag:none;user-select:none}
 .back:focus-visible,.pc:focus-visible,.vw button:focus-visible{outline:3px solid var(--gold)}
 #albIntro{padding:14px 16px 4px;font-size:14px;color:#8a5a78}
 #albGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 14px}
-.pc{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:url(sp/venue.jpg) 50% 34%/auto 170%;box-shadow:0 4px 10px rgba(120,30,70,.18);border:3px solid #fff;display:flex;align-items:flex-end;justify-content:center;transition:transform .12s}
+.pc{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:url(venue.jpg) 50% 34%/auto 170%;box-shadow:0 4px 10px rgba(120,30,70,.18);border:3px solid #fff;display:flex;align-items:flex-end;justify-content:center;transition:transform .12s}
 .pc:active{transform:scale(.96)}
 .pc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,246,.25),rgba(255,200,220,.1))}
 .pc img{position:relative;width:94%;height:90%;object-fit:contain;object-position:50% 100%}
@@ -235,7 +235,7 @@ img{-webkit-user-drag:none;user-select:none}
 #vwTrack{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #vwTrack::-webkit-scrollbar{display:none}
 .vs{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 22px 10px;gap:12px}
-.vs .big{width:min(100%,380px);aspect-ratio:3/4;border-radius:20px;border:5px solid #fff;overflow:hidden;background:url(sp/venue.jpg) 50% 34%/auto 170%;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.vs .big{width:min(100%,380px);aspect-ratio:3/4;border-radius:20px;border:5px solid #fff;overflow:hidden;background:url(venue.jpg) 50% 34%/auto 170%;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
 .vs .big img{width:92%;height:90%;object-fit:contain;object-position:50% 100%}
 .vs h3{font-family:"Jua",sans-serif;font-weight:400;color:#fff;font-size:26px}
 .vs p{color:#ffd3e4;font-size:14px;margin-top:-8px}
@@ -254,7 +254,7 @@ img{-webkit-user-drag:none;user-select:none}
 
 <!-- ===== 엔딩 ===== -->
 <style>
-#ending{background:radial-gradient(90% 60% at 50% 38%,rgba(255,214,231,.15),rgba(40,10,40,.92) 75%),url(sp/venue.jpg) 50% 30%/cover;color:#fff;align-items:center;justify-content:center;padding:24px 18px;gap:18px;text-align:center}
+#ending{background:radial-gradient(90% 60% at 50% 38%,rgba(255,214,231,.15),rgba(40,10,40,.92) 75%),url(venue.jpg) 50% 30%/cover;color:#fff;align-items:center;justify-content:center;padding:24px 18px;gap:18px;text-align:center}
 #endFace{width:min(66vw,270px);aspect-ratio:1;object-fit:contain;object-position:50% 100%;border-radius:50%;background:radial-gradient(circle,#fff6fa 0 55%,#ffd3e4 70%);border:5px solid #fff;box-shadow:0 0 0 8px rgba(255,93,152,.5),0 20px 50px rgba(0,0,0,.45);padding:14px 14px 0;opacity:0;transform:scale(.85);transition:opacity .8s,transform .8s}
 #endFace.in{opacity:1;transform:none}
 #endFace.wink{animation:winkPop .5s}
@@ -270,7 +270,7 @@ img{-webkit-user-drag:none;user-select:none}
 </style>
 <section id="ending" class="screen hide">
   <div id="endSpark">찡긋 ✨</div>
-  <img id="endFace" src="sp/p_lean.webp" alt="아이돌">
+  <img id="endFace" src="p_lean.webp" alt="아이돌">
   <div id="endSay"><small id="endWho"></small><span id="endTxt"></span></div>
   <div style="font-size:14px;opacity:.85" id="endClear"></div>
   <button class="btn2" id="endGo">후기 트윗 보러 가기</button>
@@ -305,7 +305,7 @@ img{-webkit-user-drag:none;user-select:none}
 </style>
 <section id="end" class="screen hide">
   <div id="rankBox">
-    <img id="rankFace" src="sp/p_bigheart.webp" alt="">
+    <img id="rankFace" src="p_bigheart.webp" alt="">
     <div>
       <div class="lbl" id="rankLbl">오늘의 하바회 총평</div>
       <div id="rankLetter">S</div>
@@ -425,7 +425,7 @@ function setName(n){NAME=(n||'').trim()||'하늘';const c=NAME.charCodeAt(NAME.l
 const T=(s,x={})=>s.replace(/\{n\}/g,NI).replace(/\{s\}/g,x.s||'').replace(/\{w\}/g,x.w||'');
 
 /* ---------- 팬 ---------- */
-const FANS=Array.from({length:12},(_,i)=>'sp/fan'+String(i+1).padStart(2,'0')+'.webp');
+const FANS=Array.from({length:12},(_,i)=>'fan'+String(i+1).padStart(2,'0')+'.webp');
 /* 닉네임: 조합으로 만들고 한 판 안에서는 겹치지 않게 */
 const NA=['최애','본진','덕질','포카','직캠','응원봉','막콘','생카','입덕','현생','티켓팅','앨범깡','팬싸','공방','스밍','총공','굿즈','첫콘','올콘','성덕','무대','음방','떡밥','홈마','짤줍','앨범','슬로건','포토북','콘서트'];
 const NB=['장인','요정','중독자','지킴이','부자','요원','러버','전문가','기록원','수집가','일기','부장','대장','천사','파수꾼','주민','유목민','새내기','고인물','마스터','연구소','저장소','특파원','알바생','회장'];
@@ -518,7 +518,7 @@ function mkItem(f,text,bad,photo,hot){
 function twHtml(x){
   const f=x.f;
   const ps=x.photo?[].concat(x.photo):[];
-  const ph=ps.length?`<div class="phs n${ps.length}">${ps.map((p,i)=>`<div class="ph" style="--tilt:${i?-x.tilt:x.tilt}deg;--zm:${x.zoom}"><img src="sp/${p}.webp" alt="팬이 찍은 사진"><span class="wm">${esc(f.handle)}</span></div>`).join('')}</div>`:'';
+  const ph=ps.length?`<div class="phs n${ps.length}">${ps.map((p,i)=>`<div class="ph" style="--tilt:${i?-x.tilt:x.tilt}deg;--zm:${x.zoom}"><img src="${p}.webp" alt="팬이 찍은 사진"><span class="wm">${esc(f.handle)}</span></div>`).join('')}</div>`:'';
   return `<div class="tw ${x.bad?'bad':''}"><div class="av" style="background-image:url(${f.sp})"></div><div><div class="meta"><b>${esc(f.nick)}</b> ${esc(f.handle)} · 방금${x.photo?' · 📷':''}</div><p>${esc(x.text)}</p>${ph}<div class="acts"><span>🔁 ${x.rt}</span><span>♡ ${x.lk}</span></div></div></div>`;
 }
 /* 팬이 찍은 사진: 받은 팬서비스 포즈 / 걸렸을 땐 경호원 손바닥 */
@@ -556,8 +556,8 @@ const sc=(px,py)=>[S.x+px*S.s,S.y+py*S.s];
 let G={lv:0,log:[]};
 const K_IDOL=.43,K_GUARD=.36;
 function fitImg(el,k){const go=()=>{if(el.naturalHeight)el.style.height=(el.naturalHeight*k)+'px';};el.onload=go;go();}
-function setPose(p){const el=$('#idol');el.src='sp/p_'+(p||'lean')+'.webp';fitImg(el,K_IDOL);}
-function setGuard(p,badge){const el=$('#guard');el.src='sp/g_'+p+'.webp';fitImg(el,K_GUARD);
+function setPose(p){const el=$('#idol');el.src='p_'+(p||'lean')+'.webp';fitImg(el,K_IDOL);}
+function setGuard(p,badge){const el=$('#guard');el.src='g_'+p+'.webp';fitImg(el,K_GUARD);
   const b=$('#gBadge');if(!badge){b.classList.add('hide');return;}
   b.className=badge[0];b.textContent=badge[1];const[x,y]=sc(GUARD_X,GUARD_TOP);b.style.left=Math.max(b.offsetWidth/2+6,x)+'px';b.style.top=Math.max(b.offsetHeight+4,y)+'px';}
 
@@ -740,7 +740,7 @@ function endGame(){
   $('#rankLetter').textContent=rank;
   $('#rankLetter').style.animation='none';void $('#rankLetter').offsetWidth;$('#rankLetter').style.animation='';
   $('#rankBox').style.background=R.c;SFX.rank(rank);
-  $('#rankFace').src='sp/p_'+R.face+'.webp';$('#rankFace').classList.toggle('gray',!!R.gray);
+  $('#rankFace').src='p_'+R.face+'.webp';$('#rankFace').classList.toggle('gray',!!R.gray);
   $('#rankHead').textContent=T(R.head);
   const best=store.get('best',{}),prevRank=best[G.lv];
   if(!prevRank||RANKS.indexOf(rank)<RANKS.indexOf(prevRank)){best[G.lv]=rank;store.set('best',best);}
@@ -775,7 +775,7 @@ function playEnding(rank){
   const firstClear=!store.get('cleared',false);store.set('cleared',true);
   const scr=$('#ending'),face=$('#endFace'),say=$('#endSay'),txt=$('#endTxt'),go=$('#endGo'),sp=$('#endSpark');
   [face,say,go,sp].forEach(e=>e.classList.remove('in','wink'));
-  face.style.filter='';face.src='sp/p_lean.webp';txt.textContent='';$('#endWho').textContent=NAME;
+  face.style.filter='';face.src='p_lean.webp';txt.textContent='';$('#endWho').textContent=NAME;
   sp.textContent=E.spark;$('#endClear').textContent=E.clear+(firstClear?'  📸 포즈 앨범이 열렸어요!':'');
   scr.classList.remove('hide');
   const line=E.line;
@@ -785,7 +785,7 @@ function playEnding(rank){
       G.typeT=setInterval(()=>{txt.textContent=line.slice(0,++i);if(i>=line.length){clearInterval(G.typeT);
         setTimeout(()=>{
           if(E.fx==='wink'){SFX.wink();SFX.sparkle();}else if(E.fx==='heart'){SFX.perfect();}else if(E.fx==='smile'){SFX.good();}else{SFX.rank('F');}
-          face.src='sp/p_'+E.pose+'.webp';face.classList.add('wink');if(E.gray)face.style.filter='saturate(.35) brightness(.92)';
+          face.src='p_'+E.pose+'.webp';face.classList.add('wink');if(E.gray)face.style.filter='saturate(.35) brightness(.92)';
           sp.classList.add('in');txt.textContent=line+E.tail;
           for(let k=0;k<(E.parts.length?10:0);k++){const h=document.createElement('div');h.className='pt up';h.textContent=E.parts[k%E.parts.length];h.style.position='fixed';h.style.left=(30+Math.random()*40)+'%';h.style.top=(30+Math.random()*20)+'%';h.style.fontSize='26px';h.style.setProperty('--dx',(Math.random()*80-40)+'px');scr.appendChild(h);setTimeout(()=>h.remove(),1000);}
           setTimeout(()=>go.classList.add('in'),900);},500);}},line.length<6?160:85);
@@ -817,13 +817,13 @@ function openAlbum(){
   if(!store.get('cleared',false))return;
   setName($('#nameIn').value);
   $('#albTitle').textContent=NAME+' 포즈 앨범';$('#albCount').textContent=ALBUM.length+'장';
-  $('#albGrid').innerHTML=ALBUM.map(([p,n],i)=>`<button class="pc" data-i="${i}" aria-label="${n} 크게 보기"><i>No.${String(i+1).padStart(2,'0')}</i><img src="sp/p_${p}.webp" alt="" loading="lazy"><b>${n}</b></button>`).join('');
+  $('#albGrid').innerHTML=ALBUM.map(([p,n],i)=>`<button class="pc" data-i="${i}" aria-label="${n} 크게 보기"><i>No.${String(i+1).padStart(2,'0')}</i><img src="p_${p}.webp" alt="" loading="lazy"><b>${n}</b></button>`).join('');
   document.querySelectorAll('.pc').forEach(b=>b.addEventListener('click',()=>openViewer(+b.dataset.i)));
   $('#start').classList.add('hide');$('#album').classList.remove('hide');$('#album').scrollTop=0;
 }
 function openViewer(i){
   const tr=$('#vwTrack');
-  if(!tr.children.length)tr.innerHTML=ALBUM.map(([p,n,d],k)=>`<div class="vs" data-i="${k}"><div class="big"><img src="sp/p_${p}.webp" alt="${n} 포즈"></div><h3>${n}</h3><p>${d}</p></div>`).join('');
+  if(!tr.children.length)tr.innerHTML=ALBUM.map(([p,n,d],k)=>`<div class="vs" data-i="${k}"><div class="big"><img src="p_${p}.webp" alt="${n} 포즈"></div><h3>${n}</h3><p>${d}</p></div>`).join('');
   $('#viewer').classList.remove('hide');
   requestAnimationFrame(()=>{tr.scrollTo({left:tr.clientWidth*i,behavior:'instant'});vwNo();});
   $('#vwClose').focus();
@@ -859,7 +859,7 @@ $('#resetYes').addEventListener('click',()=>{
   const t=document.createElement('div');t.className='toast';t.textContent='초기화 완료! 1단계부터 다시 시작해요';document.body.appendChild(t);setTimeout(()=>t.remove(),1800);
 });
 $('#nameIn').value=store.get('name','하늘');
-['p_lean','p_shh','p_surprise','p_hifive','p_give','p_bigheart','p_scissors','p_bolzzi','p_agung','p_mochi','p_v','p_aegyo','p_kiss','p_doll','p_pat','p_bang','p_rock','p_please','g_cross','g_radio','g_stop'].forEach(n=>{const i=new Image();i.src='sp/'+n+'.webp';});
+['p_lean','p_shh','p_surprise','p_hifive','p_give','p_bigheart','p_scissors','p_bolzzi','p_agung','p_mochi','p_v','p_aegyo','p_kiss','p_doll','p_pat','p_bang','p_rock','p_please','g_cross','g_radio','g_stop'].forEach(n=>{const i=new Image();i.src=''+n+'.webp';});
 FANS.forEach(s=>{const i=new Image();i.src=s;});
 showStart();
 }
